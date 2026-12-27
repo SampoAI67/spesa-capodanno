@@ -6,7 +6,7 @@
 <style>
 :root{color-scheme:light;--ink:#2b1a12;--red:#e5392a;--sun:#ffd034}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:84px}
+html{scroll-padding-top:112px}
 body{margin:0;background:var(--sun);color:var(--ink);font:600 16px/1.4 Nunito,system-ui,sans-serif;overflow-x:clip}
 h1,h2,b,.d{font-family:"Lilita One",Nunito,sans-serif;font-weight:400;line-height:1.05;margin:0}
 p{margin:0}button{font:inherit;color:inherit;cursor:pointer}
@@ -83,9 +83,10 @@ header svg.h{width:100%;max-width:520px;display:block;margin:auto}
 #n{font-size:20px;flex:1}
 #bar button{min-height:44px;padding:0 11px;white-space:nowrap;border-radius:22px;border:2px solid #fff;background:none;font-weight:800;font-size:15px}
 #f[aria-pressed=true]{background:var(--sun);color:var(--ink);border-color:var(--sun)}
+#l{background:#fff;color:var(--ink);font-size:14px;font-weight:800;text-align:center;padding:4px 16px}#l.on{background:#1f7a35;color:#fff}
 #t{height:8px;background:#6a5348}#t i{display:block;height:100%;width:0;background:var(--sun);transition:width .3s}
 </style>
-<div id="bar"><div class="in"><b id="n" aria-live="polite">Da prendere</b><button id="f" aria-pressed="false">Solo mancanti</button><button id="z">Azzera</button></div><div id="t"><i></i></div></div>
+<div id="bar"><div class="in"><b id="n" aria-live="polite">Da prendere</b><button id="f" aria-pressed="false">Solo mancanti</button><button id="z">Azzera</button></div><div id="t"><i></i></div><div id="l" role="status">Mi collego…</div></div>
 
 <style>
 section{padding-block:28px 14px}
@@ -130,7 +131,7 @@ dialog::backdrop{background:#2b1a12b0}
 <div id="r"><div class="in"><h2>Cosa serve per ogni ricetta</h2><p>Tocca un piatto o un drink per vedere tutti gli ingredienti.</p><div id="rl"></div></div></div>
 <main id="m"></main>
 <dialog id="dg" aria-labelledby="dt"><button id="x" aria-label="Chiudi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="#2b1a12" stroke-width="4" stroke-linecap="round"/></svg></button><div id="db"></div></dialog>
-<footer><div class="in"><b>E adesso si cucina!</b><p>Le spunte restano salvate solo su questo dispositivo.</p></div></footer>
+<footer><div class="in"><b>E adesso si cucina!</b><p>Le spunte sono condivise con chiunque apra questa pagina.</p></div></footer>
 
 <script>{
 const G='Senza glutine',X='!Occhio ai crostacei';
@@ -165,8 +166,10 @@ const U={
 'macinato-di-manzo':[['kf','650 g']],'macinato-di-agnello':[['kf','350 g']],'macinato-di-maiale':[['iv','350 g']],'petto-di-pollo':[['al','600 g']],'salsiccia-fresca-sg':[['cr','300 g']],
 'mozzarella':[['cp','500 g']],'pomodori':[['sa','800 g'],['cp','600 g']],'cetrioli':[['sa','3']],'basilico':[['cp','1 mazzetto']],'prezzemolo':[['kf','mezzo mazzo'],['sa','qualche ciuffo'],['al','un ciuffo']],'menta':[['iv','qualche foglia'],['sa','qualche foglia'],['yo','qualche foglia']],
 'ghiaccio':[['sp','nel bicchiere'],['vr','nel bicchiere'],['rc','nel bicchiere'],['cm','nel bicchiere']]};
-let S=new Set;const K='spesa-capodanno';
-try{S=new Set(JSON.parse(localStorage.getItem(K))||[])}catch(e){}
+// M: stato condiviso, id -> {v: preso?, t: quando}. Tra due versioni vince la più recente.
+const K='spesa-capodanno-v2';let M={};
+try{M=JSON.parse(localStorage.getItem(K))||{};if(!Object.keys(M).length)(JSON.parse(localStorage.getItem('spesa-capodanno'))||[]).forEach(i=>M[i]={v:1,t:1})}catch(e){}
+const S={has:i=>!!(M[i]&&M[i].v)};
 const $=q=>document.querySelector(q),id=x=>'p-'+(x[0].replace('&nbsp;',' ')+(x[5]?'-sg':'')).toLowerCase().replace(/[^a-zà-ú0-9]+/g,'-');
 let k=0;
 const I=D.flatMap(d=>d.i||[]),by={};I.forEach(x=>by[id(x)]=x);
@@ -180,8 +183,9 @@ const draw=()=>{C.forEach(c=>{const o=S.has(c.id);c.classList.toggle('on',o);c.q
 const n=C.filter(c=>S.has(c.id)).length;
 $('#n').textContent=n==C.length?'Tutto preso!':`${n} di ${C.length} presi`;$('#t i').style.width=n/C.length*100+'%';
 document.querySelectorAll('section').forEach(s=>{const a=s.querySelectorAll('.c'),p=s.querySelectorAll('.c.on').length;s.querySelector('.top span').textContent=`${p} di ${a.length}`;s.classList.toggle('done',p==a.length)});
-try{localStorage.setItem(K,JSON.stringify([...S]))}catch(e){}};
-const tog=i=>{S.has(i)?S.delete(i):S.add(i);draw()},dg=$('#dg');
+try{localStorage.setItem(K,JSON.stringify(M))}catch(e){}};
+const put=(i,v)=>{M[i]={v,t:Math.max(Date.now(),(M[i]?M[i].t:0)+1)};send(i)};
+const tog=i=>{put(i,S.has(i)?0:1);draw()},dg=$('#dg');
 const show=h=>{$('#db').innerHTML=h;if(!dg.open)dg.showModal();dg.scrollTop=0};
 const prod=i=>{const x=by[i],l=use(x),n=l.find(u=>u[0]=='+'),on=S.has(i);
 show(`<div class="sh">${pic(x)}<div><h2 id="dt">${x[0]}</h2><b>${x[1]}${x[5]?', senza glutine':''}</b></div></div><div class="bd">${l.filter(u=>u!=n).map(u=>`<button class="rw" data-r="${u[0]}" style="--q:${R[u[0]][1]}"><i></i><span>${R[u[0]][0]}</span><b>${u[1]}</b></button>`).join('')}${n?`<p class="av">${n[1]}.</p>`:''}<button class="pk" data-t="${i}">${on?'Togli dal carrello':'Metti nel carrello'}</button></div>`)};
@@ -190,6 +194,20 @@ $('#m').addEventListener('click',e=>{const c=e.target.closest('.c');if(!c)return
 $('#rl').addEventListener('click',e=>{const b=e.target.closest('.q');if(b)ric(b.dataset.r)});
 dg.addEventListener('click',e=>{if(e.target==dg||e.target.closest('#x'))return dg.close();const b=e.target.closest('[data-r],[data-p],[data-t]');if(!b)return;const d=b.dataset;d.r?ric(d.r):d.p?prod(d.p):(tog(d.t),dg.close())});
 $('#f').onclick=e=>{const o=document.body.classList.toggle('only');e.currentTarget.setAttribute('aria-pressed',o)};
-let w;$('#z').onclick=e=>{const b=e.currentTarget;if(b.dataset.s){S.clear();draw();b.textContent='Azzera';delete b.dataset.s;clearTimeout(w)}else{b.dataset.s=1;b.textContent='Sicuro?';w=setTimeout(()=>{b.textContent='Azzera';delete b.dataset.s},3000)}};
+let w;$('#z').onclick=e=>{const b=e.currentTarget;if(b.dataset.s){C.forEach(c=>S.has(c.id)&&put(c.id,0));draw();b.textContent='Azzera';delete b.dataset.s;clearTimeout(w)}else{b.dataset.s=1;b.textContent='Per tutti?';w=setTimeout(()=>{b.textContent='Azzera';delete b.dataset.s},3000)}};
 draw();
+// Sincronizzazione: due server MQTT pubblici, un messaggio conservato per ogni prodotto.
+const HUB=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'],ROOM='spesa-capodanno/r7k2vq94xm1c/';
+const N=[];
+function push(c,i){if(c.connected)c.publish(ROOM+i,JSON.stringify(M[i]),{qos:1,retain:true})}
+function send(i){N.forEach(c=>push(c,i))}
+const live=()=>{const o=N.some(c=>c.connected);$('#l').textContent=o?'In diretta con gli altri':'Senza rete: salvo qui e aggiorno dopo';$('#l').classList.toggle('on',o)};
+function start(){HUB.forEach(u=>{const c=mqtt.connect(u,{keepalive:25,reconnectPeriod:3000,connectTimeout:8000,resubscribe:false,queueQoSZero:false});let seen={},h;N.push(c);
+c.on('connect',()=>{seen={};c.subscribe(ROOM+'+',{qos:1});live();clearTimeout(h);h=setTimeout(()=>{for(const i in M)if(by[i]&&(seen[i]||0)<M[i].t)push(c,i)},2000)});
+c.on('message',(t,b)=>{const i=t.slice(ROOM.length);if(!by[i])return;let m;try{m=JSON.parse(b.toString())}catch(e){return}
+if(!m||typeof m.t!='number'||m.t>Date.now()+864e5)return;seen[i]=m.t;
+if(!M[i]||m.t>M[i].t){M[i]={v:m.v?1:0,t:m.t};draw()}});
+c.on('close',live);c.on('error',()=>{})})}
+let away=0;document.addEventListener('visibilitychange',()=>{if(document.hidden)away=Date.now();else if(Date.now()-away>5000)N.forEach(c=>c.reconnect())});
+{const s=document.createElement('script');s.src='mqtt.min.js';s.onload=start;document.head.append(s)}
 }</script></body></html>
