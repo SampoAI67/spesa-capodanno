@@ -196,8 +196,8 @@ dg.addEventListener('click',e=>{if(e.target==dg||e.target.closest('#x'))return d
 $('#f').onclick=e=>{const o=document.body.classList.toggle('only');e.currentTarget.setAttribute('aria-pressed',o)};
 let w;$('#z').onclick=e=>{const b=e.currentTarget;if(b.dataset.s){C.forEach(c=>S.has(c.id)&&put(c.id,0));draw();b.textContent='Azzera';delete b.dataset.s;clearTimeout(w)}else{b.dataset.s=1;b.textContent='Per tutti?';w=setTimeout(()=>{b.textContent='Azzera';delete b.dataset.s},3000)}};
 draw();
-// Sincronizzazione: due server MQTT pubblici, un messaggio conservato per ogni prodotto.
-const HUB=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'],ROOM='spesa-capodanno/r7k2vq94xm1c/';
+// Sincronizzazione: tre server MQTT pubblici, un messaggio conservato per ogni prodotto.
+const HUB=['wss://mqtt.eclipseprojects.io:443/mqtt','wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'],ROOM='spesa-capodanno/r7k2vq94xm1c/';
 const N=[];
 function push(c,i){if(c.connected)c.publish(ROOM+i,JSON.stringify(M[i]),{qos:1,retain:true})}
 function send(i){N.forEach(c=>push(c,i))}
@@ -209,5 +209,5 @@ if(!m||typeof m.t!='number'||m.t>Date.now()+864e5)return;seen[i]=m.t;
 if(!M[i]||m.t>M[i].t){M[i]={v:m.v?1:0,t:m.t};draw()}});
 c.on('close',live);c.on('error',()=>{})})}
 let away=0;document.addEventListener('visibilitychange',()=>{if(document.hidden)away=Date.now();else if(Date.now()-away>5000)N.forEach(c=>c.reconnect())});
-{const s=document.createElement('script');s.src='mqtt.min.js';s.onload=start;document.head.append(s)}
+{const s=document.createElement('script');s.src='mqtt.min.js?2';s.onload=start;document.head.append(s)}
 }</script></body></html>
