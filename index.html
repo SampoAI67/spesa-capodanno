@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><title>Spesa di Capodanno</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#2b1a12;--red:#e5392a;--sun:#ffd034}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px}
+body{margin:0;background:var(--sun);color:var(--ink);font:600 16px/1.4 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,b,.d{font-family:"Lilita One",Nunito,sans-serif;font-weight:400;line-height:1.05;margin:0}
+p{margin:0}button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:4px solid #1b57d6;outline-offset:2px}
+.in{max-width:1160px;margin:auto;padding-inline:16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+
+<symbol id="cipolla" viewBox="0 0 64 64" stroke="#2b1a12" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M32 6c1 8 3 11 9 15 9 5 15 11 15 20 0 10-10 16-24 16S8 51 8 41c0-9 6-15 15-20 6-4 8-7 9-15z" fill="var(--a)"/><path d="M32 20c-8 8-11 22-6 36M32 20c8 8 11 22 6 36M22 24c-8 8-9 18-6 27M42 24c8 8 9 18 6 27" fill="none" stroke="var(--b)"/><path d="M27 57l-2 4M32 57v4M37 57l2 4" fill="none"/></symbol>
+<symbol id="porro" viewBox="0 0 64 64" stroke="#2b1a12" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M31 30C22 22 18 14 18 5c7 4 11 9 13 16 0-7 2-13 6-18 4 7 4 13 2 19 3-5 7-9 13-11 0 8-5 15-13 20z" fill="#3f9b46"/><path d="M30 28h10l1 24c0 4-12 4-12 0z" fill="#f4f7dc"/><path d="M30 28h10v9c-3 3-7 3-10 0z" fill="#b5d977"/><path d="M31 55l-3 5M35 56v5M39 55l3 5" fill="none"/></symbol>
+<symbol id="cavolo" viewBox="0 0 64 64" stroke="#2b1a12" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M8 38C3 26 12 10 24 11c7-6 19-4 23 3 11 3 14 16 9 26-3 11-13 17-24 17S11 49 8 38z" fill="#7cc35a"/><path d="M17 38c-3-12 5-21 15-21s18 9 15 21c-2 9-8 13-15 13s-13-4-15-13z" fill="#c3e689"/><path d="M32 51V24M32 34l-9-6M32 34l9-6M32 43l-10-5M32 43l10-5" fill="none" stroke="#4f8f38"/></symbol>
+<symbol id="carota" viewBox="0 0 64 64" stroke="#2b1a12" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M38 24C35 14 38 8 43 3c2 5 2 8 1 12 4-4 8-6 14-6-1 6-5 10-9 12 4 0 7 1 10 4-6 4-11 4-16 2z" fill="#3f9b46"/><path d="M36 20c6 0 10 4 9 10C40 44 24 56 7 60c2-17 14-36 29-40z" fill="#ff8a22"/><path d="M29 27l6 5M22 36l6 5M33 43l-4-4M17 46l4 4" fill="none" stroke="#b9500c"/></symbol>
+<symbol id="zenzero" viewBox="0 0 64 64" stroke="#2b1a12" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M8 40c-3-7 4-12 11-9 1-5-3-10 1-15 5-5 12-1 12 5 0 4 0 6 3 8 4-1 6-6 12-5 7 1 9 9 4 13-3 2-5 2-6 5 2 4 5 7 2 11-4 5-11 2-13-3-6 3-22 2-26-10z" fill="#e0b06a"/><path d="M18 36c2 1 3 3 3 5M27 32c-1 2-1 4 0 6M38 36c-2 2-2 4-1 6M22 20c2-1 4-1 6 0" fill="none" stroke="#9a6a2c"/></symbol>
+<symbol id="aglio" viewBox="0 0 64 64" stroke="#2b1a12" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M29 5h6c0 8 1 12 6 16 9 5 14 12 14 20 0 10-9 15-23 15S9 51 9 41c0-8 5-15 14-20 5-4 6-8 6-16z" fill="#fff8ee"/><path d="M32 20c-9 9-11 25-6 36M32 20c9 9 11 25 6 36" fill="none" stroke="#b58bb8"/></symbol>
+<symbol id="agrume" viewBox="0 0 64 64" stroke="#2b1a12" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M5 30C7 16 18 10 28 13c4-3 8-2 9 2 8 5 9 17 3 25-7 9-19 11-26 6-4 1-8-2-7-6-2-3-3-6-2-10z" fill="var(--a)"/><circle cx="42" cy="42" r="17" fill="var(--a)"/><circle cx="42" cy="42" r="13" fill="var(--b)" stroke="none"/><path d="M42 42V30M42 42l10-6M42 42l10 7M42 42v12M42 42l-10 7M42 42l-10-6" stroke="#fff" fill="none"/></symbol>
+<symbol id="arancia" viewBox="0 0 64 64" stroke="#2b1a12" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><circle cx="30" cy="37" r="22" fill="var(--a)"/><path d="M30 16c2-8 12-12 22-8-3 8-12 13-22 8z" fill="#3f9b46"/><path d="M30 16v5M16 32c2-6 5-8 9-9" fill="none"/><path d="M38 48h0M44 40h0M36 40h0M29 50h0" stroke-width="3" stroke="var(--b)"/></symbol>
+<symbol id="guanciale" viewBox="0 0 64 64" stroke="#2b1a12" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M32 5L58 50c1 6-5 9-10 9H16C10 59 5 56 6 50z" fill="#8a3b20"/><path d="M32 14l20 34c0 4-3 5-6 5H18c-3 0-6-1-6-5z" fill="#ffe9e0"/><path d="M18 45c8-6 19-6 28 0M23 36c6-4 12-4 18 0" stroke="#d6473f" stroke-width="5" fill="none"/></symbol>
+<symbol id="formaggio" viewBox="0 0 64 64" stroke="#2b1a12" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M5 34L40 12c12 3 18 11 19 22z" fill="var(--a)"/><path d="M5 34h54v19H5z" fill="var(--a)"/><path d="M5 47h54v6H5z" fill="var(--b)"/><path d="M14 40h3M27 42h3M40 39h3M50 43h3M34 25h3" fill="none"/></symbol>
+<symbol id="stracchino" viewBox="0 0 64 64" stroke="#2b1a12" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M7 26l25-11 25 11v17L32 55 7 43z" fill="#fffdf2"/><path d="M7 26l25 11 25-11M32 37v18" fill="none"/><path d="M57 39c4 5 3 10-2 10s-7-4-10-3" fill="#fffdf2"/></symbol>
+<symbol id="cartone" viewBox="0 0 64 64" stroke="#2b1a12" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M16 22l7-12h18l7 12v37H16z" fill="#fff"/><path d="M23 4h18v6H23z" fill="var(--a)"/><path d="M16 22h32M16 34h32v25H16z" fill="var(--a)"/><path d="M32 38c5 6 6 8 6 11a6 6 0 01-12 0c0-3 1-5 6-11z" fill="#fff"/></symbol>
+<symbol id="yogurt" viewBox="0 0 64 64" stroke="#2b1a12" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M10 22h44l-5 33c0 4-34 4-34 0z" fill="#fff"/><path d="M12 32h40l-2 14H14z" fill="#3e8fe0"/><path d="M8 20c0-12 48-12 48 0 0 5-48 5-48 0z" fill="#fffdf2"/><path d="M22 18c2-7 12-7 13-2s7 0 7 0" fill="none"/></symbol>
+<symbol id="burro" viewBox="0 0 64 64" stroke="#2b1a12" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M8 28l12-9h36l-10 9z" fill="#ffee9b"/><path d="M46 28l10-9v17l-10 10z" fill="#f0c33c"/><path d="M8 28h38v18H8z" fill="#ffdc5e"/><path d="M20 28v18M4 50h54l-5 6H9z" fill="#8fc6ef"/></symbol>
+<symbol id="pasta" viewBox="0 0 64 64" stroke="#2b1a12" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M14 8l4 4 5-4 5 4 5-4 5 4 5-4 6 4 1-2v48H13z" fill="#2f66d8"/><rect x="18" y="26" width="27" height="25" rx="5" fill="#fff4d3"/><path d="M22 33l8-3 2 5-8 3zM32 41l9-3 1 5-8 3zM21 43l8 1-1 5-8-1zM35 30l7 2-1 4-7-1z" fill="#f3b63f"/></symbol>
+<symbol id="nido" viewBox="0 0 64 64" stroke="#2b1a12" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><ellipse cx="32" cy="38" rx="27" ry="18" fill="#f3b63f"/><ellipse cx="32" cy="34" rx="22" ry="13" fill="#ffd36e"/><ellipse cx="32" cy="32" rx="14" ry="8" fill="#f3b63f"/><ellipse cx="32" cy="31" rx="7" ry="3.5" fill="#c9831c"/><path d="M7 42c8 12 42 14 50 0M52 48c6 1 7 6 3 9" fill="none"/></symbol>
+<symbol id="sacco" viewBox="0 0 64 64" stroke="#2b1a12" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M16 16c-6 14-7 30-3 41 12 3 26 3 38 0 4-11 3-27-3-41z" fill="#fff4dc"/><path d="M15 7h34l-1 10H16z" fill="var(--a)"/><circle cx="32" cy="37" r="12" fill="var(--a)"/><path d="M32 46V29M32 34l-5-4M32 34l5-4M32 41l-5-4M32 41l5-4" fill="none" stroke="#fff"/></symbol>
+<symbol id="riso" viewBox="0 0 64 64" stroke="#2b1a12" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><circle cx="38" cy="36" r="22" fill="#d9ebef"/><circle cx="32" cy="33" r="22" fill="#eaf5f6"/><circle cx="26" cy="30" r="22" fill="#fbffff"/><path d="M14 22l24 16M12 32l18 12M22 14l22 14M14 38l24-22M20 44l24-22" stroke="#b7d3d9" stroke-width="1.5" fill="none"/></symbol>
+<symbol id="piadina" viewBox="0 0 64 64" stroke="#2b1a12" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><ellipse cx="32" cy="44" rx="27" ry="13" fill="#d99b52"/><ellipse cx="32" cy="37" rx="27" ry="13" fill="#eab876"/><ellipse cx="32" cy="29" rx="27" ry="14" fill="#fbe0ae"/><path d="M19 26h5M32 22h4M43 28h5M28 33h6M17 32h2M39 35h3" stroke="#a5642a" stroke-width="4"/></symbol>
+<symbol id="panettone" viewBox="0 0 64 64" stroke="#2b1a12" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M12 30h40l-3 28H15z" fill="var(--a)"/><path d="M20 32l2 25M28 32l1 25M36 32l-1 25M44 32l-2 25" fill="none"/><path d="M8 28C6 14 18 5 32 5s26 9 24 23c-3 8-10 3-12 4-4 4-8 0-12 1-5 1-8 3-12-1-3-1-9 3-12-4z" fill="#b8692b"/><path d="M20 17h0M32 12h0M42 18h0M29 23h0M47 25h0M16 26h0" stroke="#ffce4a" stroke-width="5"/></symbol>
+<symbol id="latta" viewBox="0 0 64 64" stroke="#2b1a12" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M12 13v38c0 9 40 9 40 0V13z" fill="#cfd8dc"/><path d="M12 20v25c0 9 40 9 40 0V20c0 9-40 9-40 0z" fill="#e5392a"/><ellipse cx="32" cy="13" rx="20" ry="7" fill="#eef3f5"/><ellipse cx="32" cy="38" rx="9" ry="8" fill="#ff7a5c"/><path d="M27 31l5 3 5-3M32 34v-5" stroke="#1f6b2e" stroke-width="3" fill="none"/></symbol>
+<symbol id="vasetto" viewBox="0 0 64 64" stroke="#2b1a12" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M14 20h36c5 6 4 30 1 38H13c-3-8-4-32 1-38z" fill="var(--a)"/><path d="M14 7h36v12H14z" fill="var(--b)"/><path d="M12 30h40v18H12z" fill="#fff"/><path d="M20 39h0M27 36h0M34 41h0M41 37h0M46 42h0" stroke="var(--a)" stroke-width="5"/></symbol>
+<symbol id="salsa" viewBox="0 0 64 64" stroke="#2b1a12" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M26 14h12v8c8 5 11 10 11 18v16c0 4-34 4-34 0V40c0-8 3-13 11-18z" fill="#5b2a18"/><path d="M24 4h16v10H24z" fill="#e5392a"/><path d="M15 38h34v14H15z" fill="#fff4dc"/><path d="M22 45h20" stroke="#5b2a18" stroke-width="4"/></symbol>
+<symbol id="olio" viewBox="0 0 64 64" stroke="#2b1a12" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M27 12h10v10c7 4 10 8 10 14v20c0 4-30 4-30 0V36c0-6 3-10 10-14z" fill="#9bb82f"/><path d="M27 3h10v9H27z" fill="#2b1a12"/><path d="M17 36h30v15H17z" fill="#fff4dc"/><ellipse cx="29" cy="44" rx="5" ry="4" fill="#5f8a24"/><path d="M34 42c3-4 7-3 8-3-1 4-4 5-8 3z" fill="#5f8a24"/></symbol>
+<symbol id="spezie" viewBox="0 0 64 64" stroke="#2b1a12" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M5 24h20v32H5z" fill="var(--a)"/><path d="M5 13h20v11H5z" fill="#2b1a12"/><path d="M39 24h20v32H39z" fill="var(--b)"/><path d="M39 13h20v11H39z" fill="#2b1a12"/><path d="M21 18h22v40H21z" fill="#fff"/><path d="M21 34h22v24H21z" fill="var(--c)"/><path d="M21 6h22v12H21z" fill="#cfd8dc"/><path d="M27 12h0M32 11h0M37 12h0" stroke-width="3"/></symbol>
+<symbol id="lattina" viewBox="0 0 64 64" stroke="#2b1a12" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M34 14l3-6h16l3 6v38l-3 6H37l-3-6z" fill="#cfd8dc"/><path d="M34 26l22-8v22l-22 8z" fill="#1b57d6"/><path d="M8 14l3-6h18l3 6v40l-3 6H11l-3-6z" fill="#eef3f5"/><path d="M8 24l24-8v24L8 48z" fill="#1b57d6"/><path d="M22 22l-7 11h6l-3 10 8-13h-6z" fill="#ffd034"/></symbol>
+<symbol id="bottiglia" viewBox="0 0 64 64" stroke="#2b1a12" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M27 10h10v13c6 4 8 8 8 13v21c0 4-26 4-26 0V36c0-5 2-9 8-13z" fill="var(--a)"/><path d="M27 3h10v13H27z" fill="var(--b)"/><path d="M19 37h26v14H19z" fill="#fff4dc"/><path d="M25 42h14M28 46h8" fill="none"/><path d="M23 34c0-3 1-5 3-7" stroke="#fff" fill="none"/></symbol>
+<symbol id="liquore" viewBox="0 0 64 64" stroke="#2b1a12" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M26 12h12v9c9 2 12 6 12 11v24c0 4-36 4-36 0V32c0-5 3-9 12-11z" fill="var(--a)"/><path d="M25 3h14v9H25z" fill="var(--b)"/><rect x="19" y="34" width="26" height="17" rx="3" fill="#fff"/><path d="M32 37l2 4 5 .5-4 3 1 4-4-2-4 2 1-4-4-3 5-.5z" fill="var(--b)" stroke-width="1.5"/></symbol>
+<symbol id="pet" viewBox="0 0 64 64" stroke="#2b1a12" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M27 10h10c1 8 9 9 9 18l-2 8 2 8v13c0 4-28 4-28 0V44l2-8-2-8c0-9 8-10 9-18z" fill="var(--a)"/><path d="M26 3h12v7H26z" fill="var(--b)"/><path d="M19 29h26l-1 14H20z" fill="var(--b)"/><path d="M24 36c3-4 5 4 8 0s5 4 8 0" stroke="#fff" stroke-width="3" fill="none"/></symbol>
+<symbol id="macinato" viewBox="0 0 64 64" stroke="#2b1a12" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M4 36h56l-6 18H10z" fill="#fff"/><path d="M9 38c-3-8 3-13 8-12 1-9 11-12 16-7 7-4 14 1 14 7 7 0 10 7 7 12z" fill="var(--a)"/><path d="M16 33c2-4 6-4 8-1s6 2 7-2 7-4 9 0 5 3 7 1M23 23c3-2 6-1 7 1s6 2 8 0" stroke="var(--b)" stroke-width="3" fill="none"/></symbol>
+<symbol id="pollo" viewBox="0 0 64 64" stroke="#2b1a12" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M10 18c8-11 26-13 36-4 10 8 12 20 5 25-6 4-12 2-18 7-7 6-15 13-22 6S3 28 10 18z" fill="#ffc4b2"/><path d="M17 23c6-7 17-8 24-3M16 32c6-6 15-7 22-3M17 42c4-3 8-4 12-4" stroke="#ee8d78" stroke-width="3" fill="none"/></symbol>
+<symbol id="salsiccia" viewBox="0 0 64 64" stroke="#2b1a12" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M9 11c6-5 12 0 12 6 0 12 6 18 18 18 7 0 11 6 7 11-3 4-8 4-14 3C15 46 7 37 6 21c0-4 0-7 3-10z" fill="#d9584b"/><path d="M29 6c5-4 11 0 11 5 1 6 5 9 11 9 7 0 9 8 5 11-3 3-8 3-13 1-9-3-15-9-16-17 0-4 0-7 2-9z" fill="#ec7566"/><path d="M8 9L4 5M48 45l6 4M56 23l4-3M13 20c1 8 5 14 12 17" fill="none"/></symbol>
+<symbol id="mozzarella" viewBox="0 0 64 64" stroke="#2b1a12" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M4 38h56c-2 13-12 20-28 20S6 51 4 38z" fill="#3e8fe0"/><path d="M13 38C9 22 20 11 32 11s23 11 19 27z" fill="#fff"/><path d="M27 13c1-6 9-6 10 0" fill="#fff"/><path d="M20 30c1-6 4-9 8-10" stroke="#c7dbe6" stroke-width="3" fill="none"/></symbol>
+<symbol id="pomodoro" viewBox="0 0 64 64" stroke="#2b1a12" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M32 18c12-7 27 1 26 18-1 14-12 22-26 22S7 50 6 36C5 19 20 11 32 18z" fill="#e5392a"/><path d="M32 20c-6 6-12 5-16 2 5-1 8-3 11-7-3-1-5-3-6-6 5 0 8 1 11 4 1-4 3-7 6-9 1 4 0 7-1 10 4-1 8 0 11 3-5 3-11 5-16 3z" fill="#3f9b46"/><path d="M14 38c-1-6 1-9 4-11" stroke="#fff" stroke-width="3" fill="none"/></symbol>
+<symbol id="cetriolo" viewBox="0 0 64 64" stroke="#2b1a12" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M7 45C5 37 34 5 46 6c10 1 13 11 7 18C44 35 21 55 13 54c-4 0-6-4-6-9z" fill="#3f9b46"/><path d="M18 40L45 13M24 44l26-26" stroke="#8fd06a" fill="none"/><circle cx="46" cy="46" r="13" fill="#3f9b46"/><circle cx="46" cy="46" r="10" fill="#d9f2b0" stroke="none"/><path d="M46 40h0M51 44h0M50 50h0M43 51h0M40 45h0" stroke="#7fb254" stroke-width="3"/></symbol>
+<symbol id="foglie" viewBox="0 0 64 64" stroke="#2b1a12" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M32 60V26" fill="none"/><path d="M32 30C18 28 14 14 32 3c18 11 14 25 0 27z" fill="var(--a)"/><path d="M31 44C19 48 7 41 5 25c15-2 26 6 26 19zM33 44c12 4 24-3 26-19-15-2-26 6-26 19z" fill="var(--b)"/><path d="M32 28V12M29 42L14 31M35 42l15-11" fill="none"/></symbol>
+<symbol id="prezzemolo" viewBox="0 0 64 64" stroke="#2b1a12" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M26 60l4-24M32 60V34M38 60l-4-24" stroke="#3f9b46" stroke-width="4" fill="none"/><path d="M12 37c-9-1-9-12-1-13-4-8 6-14 11-9 2-9 16-9 18 0 6-5 16 1 12 9 8 1 8 12-1 13-3 7-12 6-14 2-3 4-9 4-11 0-3 4-11 4-14-2z" fill="#4fb04a"/><path d="M20 28h0M28 21h0M38 27h0M46 31h0M31 33h0M42 19h0" stroke="#256b2b" stroke-width="4"/><path d="M24 48h16" stroke="#e5392a" stroke-width="4"/></symbol>
+<symbol id="ghiaccio" viewBox="0 0 64 64" stroke="#2b1a12" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M20 12l13-7 13 7v14l-13 7-13-7z" fill="#c9efff"/><path d="M5 36l13-7 13 7v15l-13 7-13-7z" fill="#a4e0fb"/><path d="M34 36l13-7 13 7v15l-13 7-13-7z" fill="#e6f8ff"/><path d="M20 12l13 7 13-7M33 19v14M5 36l13 7 13-7M18 43v15M34 36l13 7 13-7M47 43v15" fill="none"/></symbol>
+</defs></svg>
+
+<style>
+header .in{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));align-items:center;gap:4px 40px;padding-block:28px 0}
+h1{font-size:clamp(42px,9vw,68px);color:var(--red)}
+header p{font-size:18px;max-width:30em;margin-top:12px}
+header svg.h{width:100%;max-width:520px;display:block;margin:auto}
+.h text{font:400 17px "Lilita One",sans-serif;fill:var(--ink)}
+</style>
+<header><div class="in"><div><h1>Spesa di Capodanno</h1><p>Cena per 9 persone, due giri di spesa. Tocca un prodotto per vedere in quali ricette serve. Tocca il cerchio quando è nel carrello.</p></div>
+<svg class="h" viewBox="0 0 360 312" role="img" aria-label="Borsa della spesa piena di cibo, con frecce che indicano verdure, bollicine e panettone">
+<circle cx="180" cy="178" r="134" fill="#ff9d1f"/>
+<use href="#bottiglia" x="196" y="26" width="112" height="140" style="--a:#2f7d3a;--b:#f3c02c"/>
+<use href="#porro" x="62" y="24" width="122" height="140"/>
+<use href="#panettone" x="126" y="52" width="102" height="112" style="--a:#e5392a"/>
+<use href="#carota" x="78" y="98" width="74" height="74"/><use href="#pomodoro" x="118" y="112" width="68" height="68"/><use href="#formaggio" x="174" y="108" width="76" height="76" style="--a:#ffe07a;--b:#c98a24"/>
+<g stroke="#2b1a12" stroke-width="3" stroke-linejoin="round"><path d="M88 158l14-8 16 9 18-9 18 9 18-9 18 9 18-9 18 9 18-9 18 9 14-8-12 156H100z" fill="#d79a55"/><path d="M238 155l18 3 14-8-12 156h-30z" fill="#b97a38"/></g>
+<path d="M180 262c-26-17-34-29-28-41 6-11 21-10 28 2 7-12 22-13 28-2 6 12-2 24-28 41z" fill="#e5392a" stroke="#2b1a12" stroke-width="3"/>
+<g fill="none" stroke="#2b1a12" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M40 40c-6 28 8 44 34 46M62 76l13 10-14 9"/><path d="M322 56c4 20-8 34-34 36M301 81l-14 11 16 8"/><path d="M178 22c-6 8-6 14-3 24M166 38l9 10 9-11"/></g>
+<text x="8" y="30">Verdure</text><text x="276" y="46">Bollicine</text><text x="186" y="20">Panettone</text>
+</svg></div></header>
+
+<style>
+#bar{position:sticky;top:0;z-index:5;background:var(--ink);color:#fff}
+#bar .in{display:flex;align-items:center;gap:6px 12px;padding-block:8px}
+#n{font-size:20px;flex:1}
+#bar button{min-height:44px;padding:0 11px;white-space:nowrap;border-radius:22px;border:2px solid #fff;background:none;font-weight:800;font-size:15px}
+#f[aria-pressed=true]{background:var(--sun);color:var(--ink);border-color:var(--sun)}
+#t{height:8px;background:#6a5348}#t i{display:block;height:100%;width:0;background:var(--sun);transition:width .3s}
+</style>
+<div id="bar"><div class="in"><b id="n" aria-live="polite">Da prendere</b><button id="f" aria-pressed="false">Solo mancanti</button><button id="z">Azzera</button></div><div id="t"><i></i></div></div>
+
+<style>
+section{padding-block:28px 14px}
+.day{background:var(--red);color:#fff;padding-block:20px}.day h2{font-size:clamp(30px,6vw,44px)}.day p{font-size:17px}
+.top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:14px}
+.top h2{font-size:clamp(28px,5.5vw,40px)}.top span{font-weight:800;white-space:nowrap}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:12px}
+.c{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;background:#fff;border:3px solid var(--ink);border-radius:20px;padding:12px 8px;line-height:1.2;box-shadow:0 5px 0 var(--ink);width:100%}
+.c svg{width:84px;height:84px;margin-bottom:8px}
+.c b{font-size:21px;margin-top:5px}
+.c small{font-size:13px;font-weight:800;background:#ffd034;border-radius:10px;padding:2px 8px;margin-top:7px}
+.c small.w{background:var(--red);color:#fff}
+.c.on{transform:translateY(4px);box-shadow:0 1px 0 var(--ink);background:#e2dcd2}
+.c.on .o svg{opacity:.45}.c.on .o span{text-decoration:line-through}
+.o{border:0;background:none;padding:0;display:flex;flex-direction:column;align-items:center;width:100%;flex:1}
+.o::after{content:"";position:absolute;inset:0;border-radius:17px}
+.o em{margin-top:auto;padding-top:9px;font-style:normal;font-size:14px;font-weight:800;color:#1b57d6;text-decoration:underline;text-underline-offset:3px}
+.k{position:absolute;z-index:1;top:2px;right:2px;width:48px;height:48px;border:0;background:none;padding:7px}
+.c .k svg{width:34px;height:34px;margin:0;display:block}.k circle{fill:#fff}.k path{opacity:0}
+.on .k circle{fill:#1f8a3b}.on .k path{opacity:1}
+.only .c.on{display:none}
+.ok{display:none;font-size:20px}.only .done .ok{display:block}
+.go{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:18px;font-size:20px}
+.go svg{width:min(42vw,190px);flex:none}.go.r{flex-direction:row-reverse}.go.r svg{transform:scaleX(-1)}
+footer{background:var(--ink);color:#fff;padding-block:28px;text-align:center}footer b{font-size:28px}
+
+#r{background:#fff3cf;padding-block:22px}#r h2{font-size:28px}#r p{margin:4px 0 12px}
+#rl{display:flex;flex-wrap:wrap;gap:8px}
+.q{min-height:44px;padding:6px 14px;border:3px solid var(--ink);border-radius:23px;background:var(--q,#fff);font-weight:800}
+dialog{color:var(--ink);border:3px solid var(--ink);border-radius:26px;padding:0;width:min(520px,calc(100% - 24px));max-height:88%;margin:auto;background:#fff}
+dialog::backdrop{background:#2b1a12b0}
+@media(max-width:600px){dialog{margin-bottom:12px}}
+.sh{display:flex;align-items:center;gap:14px;padding:16px 60px 16px 16px;background:var(--q,#ffd034);border-bottom:3px solid var(--ink)}
+.sh svg{width:88px;height:88px;flex:none}.sh h2{font-size:28px}.sh b{font-size:20px;display:block;margin-top:5px}
+#x{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:3px solid var(--ink);background:#fff;padding:8px}
+.bd{padding:8px 16px 18px}
+.rw{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:8px 0;border:0;border-bottom:2px dashed #cdbfae;background:none;text-align:left}
+.rw svg{width:38px;height:38px;flex:none}.rw i{width:16px;height:16px;border-radius:50%;border:2px solid var(--ink);background:var(--q);flex:none}
+.rw span{flex:1}button.rw span{text-decoration:underline;text-underline-offset:3px}.rw b{font-size:19px;text-align:right;max-width:52%}
+.av{padding-top:12px}.pk{width:100%;min-height:50px;margin-top:16px;border:3px solid var(--ink);border-radius:25px;background:var(--sun);font-weight:800;font-size:17px}
+</style>
+<div id="r"><div class="in"><h2>Cosa serve per ogni ricetta</h2><p>Tocca un piatto o un drink per vedere tutti gli ingredienti.</p><div id="rl"></div></div></div>
+<main id="m"></main>
+<dialog id="dg" aria-labelledby="dt"><button id="x" aria-label="Chiudi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="#2b1a12" stroke-width="4" stroke-linecap="round"/></svg></button><div id="db"></div></dialog>
+<footer><div class="in"><b>E adesso si cucina!</b><p>Le spunte restano salvate solo su questo dispositivo.</p></div></footer>
+
+<script>{
+const G='Senza glutine',X='!Occhio ai crostacei';
+const D=[
+{day:['28 dicembre','Il giro grande: dispensa, frigo e bevande.']},
+{n:'Verdura e frutta',bg:'#9ad66b',i:[['Cipolle rosse','600 g','cipolla','#b5346f','#f08fb8'],['Cipolla dorata','1','cipolla','#e9a23b','#a9641a'],['Porro','1 medio','porro'],['Cavolo cappuccio','150 g','cavolo'],['Carote','2','carota'],['Zenzero fresco','1 pezzetto','zenzero'],['Aglio','1 testa','aglio'],['Limoni','3','agrume','#ffd92e','#fff08a'],['Lime','4','agrume','#5fb53a','#c8ee8a'],['Arance','3','agrume','#ff8f1f','#ffc062'],['Clementine','2 kg','arancia','#ff7a1a','#c94f08']],go:'Poi al banco frigo'},
+{n:'Latticini e salumi',bg:'#8fd3f5',i:[['Guanciale','250 g','guanciale','','',G],['Stracchino','200 g','stracchino'],['Parmigiano','250 g','formaggio','#ffe07a','#c98a24'],['Pecorino romano','130 g','formaggio','#fff6dc','#3b2a22'],['Panna fresca, non zuccherata','500 ml','cartone','#e8559a','',G],['Yogurt greco','500 g','yogurt'],['Latte intero','1 litro','cartone','#2f66d8'],['Burro','250 g','burro']],go:'Ora pasta e pane'},
+{n:'Pasta, farine e pane',bg:'#ffb869',i:[['Pasta corta','500 g','pasta','','',G],['Fettuccine','500 g','nido','','',G],['Farina di mais istantanea','200 g','sacco','#f2a900','',G],['Farina di riso','50 g','sacco','#5aa9c9','',G],['Carta di riso da 22&nbsp;cm','15 fogli','riso','','',G,X],['Piadine normali','8','piadina'],['Piadine','2','piadina','','',G],['Panettone normale','1','panettone','#e5392a'],['Panettone piccolo','1','panettone','#2f7d3a','',G]],go:'Avanti, dispensa'},
+{n:'Dispensa',bg:'#ff9c8f',i:[['Pelati','3 da 400 g','latta'],['Tahina','100 g','vasetto','#d9ad6c','#7a4a1e',G],['Tamari','1 bottiglietta','salsa','','',G,X],['Zucchero di canna','50 g','sacco','#a8662b'],['Olio extravergine','1 litro','olio'],['Sale, pepe, peperoncino, noce moscata, origano','5 barattoli','spezie','#d6321f','#7a9a3a','','','#b9b0a4'],['Cumino, coriandolo, paprika dolce, pimento, cannella','5 barattoli','spezie','#c98a24','#8a4a1e',G,'','#e2562b']],go:'E da bere?'},
+{n:'Bevande',bg:'#c5a6f2',i:[['Red Bull','24 lattine','lattina'],['Prosecco','4 bottiglie','bottiglia','#2f7d3a','#f3c02c'],['Aperol','1 bottiglia','liquore','#ff6a1f','#1b57d6'],['Vodka','1 bottiglia','liquore','#dff3fb','#5b6f7a'],['Rum','1 bottiglia','liquore','#a8551c','#2b1a12'],['Amaro Montenegro','1 bottiglia','liquore','#6b2d14','#d9a02a'],['Coca-Cola','2 da 1,5 litri','pet','#4a1f12','#e5392a'],['Soda','1 litro','pet','#e6f8ff','#2f9e8f'],['Vino rosso','1 bottiglia','bottiglia','#5c1230','#a81c3a'],['Vino bianco','1 bottiglia','bottiglia','#cfdc7a','#e8c548'],['Acqua','6 da 1,5 litri','pet','#c9efff','#1b57d6']],go:'Il 30 si torna'},
+{day:['30 dicembre','Il giro veloce: carne e cose fresche.']},
+{n:'Carne',bg:'#ffb3c1',i:[['Macinato di manzo','650 g','macinato','#d3392f','#f58b7c'],['Macinato di agnello','350 g','macinato','#a8323c','#e07c80'],['Macinato di maiale','350 g','macinato','#f28c90','#ffc9c6'],['Petto di pollo','600 g','pollo'],['Salsiccia fresca','300 g','salsiccia','','',G]],go:'Ultima tappa'},
+{n:'Fresco',bg:'#a5e3c4',i:[['Mozzarella','500 g','mozzarella'],['Pomodori','1,4 kg','pomodoro'],['Cetrioli','3','cetriolo'],['Basilico','1 mazzetto','foglie','#5cbf4a','#3f9b46'],['Prezzemolo','1 mazzo grande','prezzemolo'],['Menta','1 mazzetto','foglie','#7fdcae','#36b083'],['Ghiaccio','5 kg','ghiaccio']]}];
+const R={cr:['Crostini di polenta','#ffc95c'],iv:['Involtini di maiale','#b9e58f'],cp:['Caprese','#ff9c8f'],am:["Pasta all'amatriciana",'#ff8a6b'],al:['Chicken Alfredo','#ffe9a8'],kf:['Kafta e piadine','#e8b07c'],sa:['Insalata','#9ad66b'],yo:['Salsa allo yogurt','#bfe6fb'],ta:['Salsa tahina','#e3c79a'],sp:['Aperol Spritz','#ffab6e'],vr:['Vodka Red Bull','#9fc0ff'],rc:['Rum e cola','#d2a184'],cm:['Coca Monte','#c98f6b'],br:['Brindisi','#d9ea9a'],do:['Dolce','#ffc4d6']};
+// per prodotto: [ricetta, quantità]; '+' = quello che resta
+const U={
+'cipolle-rosse':[['cr','500 g'],['sa','1 piccola']],'cipolla-dorata':[['kf','1']],'porro':[['iv','1']],'cavolo-cappuccio':[['iv','150 g']],'carote':[['iv','2']],'zenzero-fresco':[['iv','2 cm']],
+'aglio':[['kf','2 spicchi'],['al','2 spicchi'],['yo','1 spicchio piccolo'],['+','Il resto della testa avanza']],
+'limoni':[['sa','1'],['ta','1'],['yo','mezzo'],['+','Avanza mezzo limone']],'lime':[['iv','1 per la salsina'],['rc','3, a spicchi']],'arance':[['sp','fette'],['cm','fette']],'clementine':[['do','2 kg']],
+'guanciale-sg':[['am','250 g']],'stracchino':[['cr','200 g']],'parmigiano':[['al','200 g'],['cr','50 g']],'pecorino-romano':[['am','130 g']],'panna-fresca-non-zuccherata-sg':[['al','500 ml']],'yogurt-greco':[['yo','500 g']],
+'latte-intero':[['am','650 ml per la besciamella'],['+','Avanzano 350 ml']],'burro':[['al','100 g'],['am','50 g per la besciamella'],['cr','30 g per le cipolle'],['+','Avanzano 70 g']],
+'pasta-corta-sg':[['am','450 g'],['+','Avanzano 50 g']],'fettuccine-sg':[['al','450 g'],['+','Avanzano 50 g']],'farina-di-mais-istantanea-sg':[['cr','200 g']],'farina-di-riso-sg':[['am','50 g per la besciamella']],
+'carta-di-riso-da-22-cm-sg':[['iv','12 fogli'],['+','3 fogli di scorta, se qualcuno si rompe']],'piadine-normali':[['kf','8']],'piadine-sg':[['kf','2'],['+','Solo per la persona celiaca']],'panettone-normale':[['do','1']],'panettone-piccolo-sg':[['do','1'],['+','Solo per la persona celiaca']],
+'pelati':[['am','1,2 kg, tutte e 3']],'tahina-sg':[['ta','100 g']],'tamari-sg':[['iv','2 cucchiai nel ripieno, 4 nella salsina']],'zucchero-di-canna':[['cr','25 g per le cipolle'],['iv','1 cucchiaino nella salsina'],['+','Avanzano circa 20 g']],
+'olio-extravergine':[['sa','4 cucchiai'],['cr','per ungere'],['iv','per ripieno e forno'],['cp','per condire'],['al','per il pollo'],['+','Dove non c\'è una dose, vai a occhio']],
+'sale-pepe-peperoncino-noce-moscata-origano':[['kf','16 g sale, 1 cucchiaino di pepe'],['am','sale, peperoncino, noce moscata'],['iv','pepe, peperoncino'],['cp','sale, origano'],['cr','sale, pepe'],['al','sale, pepe'],['sa','sale'],['yo','sale'],['ta','sale']],
+'cumino-coriandolo-paprika-dolce-pimento-cannella-sg':[['kf','2 cucchiaini ciascuno di cumino, coriandolo e paprika, 1 di pimento, mezzo di cannella']],
+'red-bull':[['vr','8 lattine'],['+','16 lattine da bere a parte']],'prosecco':[['sp','2 bottiglie'],['br','2 bottiglie']],'aperol':[['sp','tutta, circa 12 bicchieri']],
+'vodka':[['vr','320 ml, 8 bicchieri'],['+','Avanzano circa 380 ml']],'rum':[['rc','240 ml, 6 bicchieri'],['+','Avanzano circa 460 ml']],'amaro-montenegro':[['cm','240 ml, 6 bicchieri'],['+','Avanzano circa 460 ml']],
+'coca-cola':[['rc','720 ml'],['cm','720 ml'],['+','Circa 1,5 litri da bere a parte']],'soda':[['sp','360 ml'],['+','Avanzano circa 640 ml']],
+'vino-rosso':[['cr','100 ml per le cipolle'],['+','Il resto si beve a cena']],'vino-bianco':[['am','100 ml'],['+','Il resto si beve a cena']],'acqua':[['+','Tutta da bere a tavola']],
+'macinato-di-manzo':[['kf','650 g']],'macinato-di-agnello':[['kf','350 g']],'macinato-di-maiale':[['iv','350 g']],'petto-di-pollo':[['al','600 g']],'salsiccia-fresca-sg':[['cr','300 g']],
+'mozzarella':[['cp','500 g']],'pomodori':[['sa','800 g'],['cp','600 g']],'cetrioli':[['sa','3']],'basilico':[['cp','1 mazzetto']],'prezzemolo':[['kf','mezzo mazzo'],['sa','qualche ciuffo'],['al','un ciuffo']],'menta':[['iv','qualche foglia'],['sa','qualche foglia'],['yo','qualche foglia']],
+'ghiaccio':[['sp','nel bicchiere'],['vr','nel bicchiere'],['rc','nel bicchiere'],['cm','nel bicchiere']]};
+let S=new Set;const K='spesa-capodanno';
+try{S=new Set(JSON.parse(localStorage.getItem(K))||[])}catch(e){}
+const $=q=>document.querySelector(q),id=x=>'p-'+(x[0].replace('&nbsp;',' ')+(x[5]?'-sg':'')).toLowerCase().replace(/[^a-zà-ú0-9]+/g,'-');
+let k=0;
+const I=D.flatMap(d=>d.i||[]),by={};I.forEach(x=>by[id(x)]=x);
+const use=x=>U[id(x).slice(2)],pic=x=>`<svg viewBox="0 0 64 64" aria-hidden="true" style="--a:${x[3]||'#fff'};--b:${x[4]||'#fff'};--c:${x[7]||'#fff'}"><use href="#${x[2]}"/></svg>`;
+const lab=x=>{const l=use(x).filter(u=>u[0]!='+');return l.length>1?`In ${l.length} ricette`:l.length?R[l[0][0]][0]:'A tavola'};
+$('#rl').innerHTML=Object.keys(R).map(q=>`<button class="q" data-r="${q}" style="--q:${R[q][1]}">${R[q][0]}</button>`).join('');
+$('#m').innerHTML=D.map(d=>d.day?`<div class="day"><div class="in"><h2>${d.day[0]}</h2><p>${d.day[1]}</p></div></div>`:
+`<section style="background:${d.bg}"><div class="in"><div class="top"><h2>${d.n}</h2><span></span></div><div class="g">${d.i.map(x=>`<div class="c" id="${id(x)}"><button class="o">${pic(x)}<span>${x[0]}</span><b>${x[1]}</b>${x[5]?`<small>${x[5]}</small>`:''}${x[6]?`<small class="w">${x[6].slice(1)}</small>`:''}<em>${lab(x)}</em></button><button class="k" aria-pressed="false" aria-label="Nel carrello: ${x[0]}"><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="14.5" stroke="#2b1a12" stroke-width="3"/><path d="M10 17l5 6 9-12" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>`).join('')}</div><p class="ok d">Reparto finito!</p>${d.go?`<div class="go d ${k++%2?'r':''}"><span>${d.go}</span><svg viewBox="0 0 190 84" aria-hidden="true"><path d="M8 20c38-22 66-10 60 12-5 18-32 12-24-4 12-22 92-20 110 32M132 54l24 14 14-25" fill="none" stroke="#2b1a12" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>`:''}</div></section>`).join('');
+const C=[...document.querySelectorAll('.c')];
+const draw=()=>{C.forEach(c=>{const o=S.has(c.id);c.classList.toggle('on',o);c.querySelector('.k').setAttribute('aria-pressed',o)});
+const n=C.filter(c=>S.has(c.id)).length;
+$('#n').textContent=n==C.length?'Tutto preso!':`${n} di ${C.length} presi`;$('#t i').style.width=n/C.length*100+'%';
+document.querySelectorAll('section').forEach(s=>{const a=s.querySelectorAll('.c'),p=s.querySelectorAll('.c.on').length;s.querySelector('.top span').textContent=`${p} di ${a.length}`;s.classList.toggle('done',p==a.length)});
+try{localStorage.setItem(K,JSON.stringify([...S]))}catch(e){}};
+const tog=i=>{S.has(i)?S.delete(i):S.add(i);draw()},dg=$('#dg');
+const show=h=>{$('#db').innerHTML=h;if(!dg.open)dg.showModal();dg.scrollTop=0};
+const prod=i=>{const x=by[i],l=use(x),n=l.find(u=>u[0]=='+'),on=S.has(i);
+show(`<div class="sh">${pic(x)}<div><h2 id="dt">${x[0]}</h2><b>${x[1]}${x[5]?', senza glutine':''}</b></div></div><div class="bd">${l.filter(u=>u!=n).map(u=>`<button class="rw" data-r="${u[0]}" style="--q:${R[u[0]][1]}"><i></i><span>${R[u[0]][0]}</span><b>${u[1]}</b></button>`).join('')}${n?`<p class="av">${n[1]}.</p>`:''}<button class="pk" data-t="${i}">${on?'Togli dal carrello':'Metti nel carrello'}</button></div>`)};
+const ric=q=>show(`<div class="sh" style="--q:${R[q][1]}"><div><h2 id="dt">${R[q][0]}</h2><b>Ingredienti</b></div></div><div class="bd">${I.flatMap(x=>use(x).filter(u=>u[0]==q).map(u=>`<button class="rw" data-p="${id(x)}">${pic(x)}<span>${x[0]}</span><b>${u[1]}</b></button>`)).join('')}</div>`);
+$('#m').addEventListener('click',e=>{const c=e.target.closest('.c');if(!c)return;e.target.closest('.k')?tog(c.id):prod(c.id)});
+$('#rl').addEventListener('click',e=>{const b=e.target.closest('.q');if(b)ric(b.dataset.r)});
+dg.addEventListener('click',e=>{if(e.target==dg||e.target.closest('#x'))return dg.close();const b=e.target.closest('[data-r],[data-p],[data-t]');if(!b)return;const d=b.dataset;d.r?ric(d.r):d.p?prod(d.p):(tog(d.t),dg.close())});
+$('#f').onclick=e=>{const o=document.body.classList.toggle('only');e.currentTarget.setAttribute('aria-pressed',o)};
+let w;$('#z').onclick=e=>{const b=e.currentTarget;if(b.dataset.s){S.clear();draw();b.textContent='Azzera';delete b.dataset.s;clearTimeout(w)}else{b.dataset.s=1;b.textContent='Sicuro?';w=setTimeout(()=>{b.textContent='Azzera';delete b.dataset.s},3000)}};
+draw();
+}</script></body></html>
