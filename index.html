@@ -196,18 +196,20 @@ dg.addEventListener('click',e=>{if(e.target==dg||e.target.closest('#x'))return d
 $('#f').onclick=e=>{const o=document.body.classList.toggle('only');e.currentTarget.setAttribute('aria-pressed',o)};
 let w;$('#z').onclick=e=>{const b=e.currentTarget;if(b.dataset.s){C.forEach(c=>S.has(c.id)&&put(c.id,0));draw();b.textContent='Azzera';delete b.dataset.s;clearTimeout(w)}else{b.dataset.s=1;b.textContent='Per tutti?';w=setTimeout(()=>{b.textContent='Azzera';delete b.dataset.s},3000)}};
 draw();
-// Sincronizzazione: tre server MQTT pubblici, un messaggio conservato per ogni prodotto.
-const HUB=['wss://mqtt.eclipseprojects.io:443/mqtt','wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'],ROOM='spesa-capodanno/r7k2vq94xm1c/';
-const N=[];
-function push(c,i){if(c.connected)c.publish(ROOM+i,JSON.stringify(M[i]),{qos:1,retain:true})}
-function send(i){N.forEach(c=>push(c,i))}
-const live=()=>{const o=N.some(c=>c.connected);$('#l').textContent=o?'In diretta con gli altri':'Senza rete: salvo qui e aggiorno dopo';$('#l').classList.toggle('on',o)};
-function start(){HUB.forEach(u=>{const c=mqtt.connect(u,{keepalive:25,reconnectPeriod:3000,connectTimeout:8000,resubscribe:false,queueQoSZero:false});let seen={},h;N.push(c);
-c.on('connect',()=>{seen={};c.subscribe(ROOM+'+',{qos:1});live();clearTimeout(h);h=setTimeout(()=>{for(const i in M)if(by[i]&&(seen[i]||0)<M[i].t)push(c,i)},2000)});
-c.on('message',(t,b)=>{const i=t.slice(ROOM.length);if(!by[i])return;let m;try{m=JSON.parse(b.toString())}catch(e){return}
-if(!m||typeof m.t!='number'||m.t>Date.now()+864e5)return;seen[i]=m.t;
-if(!M[i]||m.t>M[i].t){M[i]={v:m.v?1:0,t:m.t};draw()}});
-c.on('close',live);c.on('error',()=>{})})}
-let away=0;document.addEventListener('visibilitychange',()=>{if(document.hidden)away=Date.now();else if(Date.now()-away>5000)N.forEach(c=>c.reconnect())});
-{const s=document.createElement('script');s.src='mqtt.min.js?2';s.onload=start;document.head.append(s)}
+// Sincronizzazione: ogni 2,5 secondi chiede lo stato al server e manda le modifiche che il server non ha.
+const API='https://spesa-capodanno.vercel.app/api/stato';
+let srv=null,busy=false,again=false,tm;
+function send(){again=true;sync()}
+async function sync(){
+if(busy)return;busy=true;again=false;clearTimeout(tm);let ok=false;
+try{const d={};if(srv)for(const i in M)if(by[i]&&(!srv[i]||srv[i].t<M[i].t))d[i]=M[i];
+const w=Object.keys(d).length,q=new AbortController,k=setTimeout(()=>q.abort(),9000);
+const r=await fetch(API,{...(w?{method:'POST',body:JSON.stringify(d)}:{}),cache:'no-store',signal:q.signal}).finally(()=>clearTimeout(k));
+if(!r.ok)throw 0;const first=!srv;srv=await r.json();ok=true;let ch=false;
+for(const i in srv)if(by[i]&&(!M[i]||srv[i].t>M[i].t)){M[i]=srv[i];ch=true}
+if(ch)draw();if(first)again=true}catch(e){}
+$('#l').textContent=ok?'In diretta con gli altri':'Senza rete: salvo qui e aggiorno dopo';$('#l').classList.toggle('on',ok);
+busy=false;if(again&&ok)return sync();if(!document.hidden)tm=setTimeout(sync,ok?2500:4000)}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});addEventListener('online',sync);
+sync();
 }</script></body></html>
